@@ -66,7 +66,8 @@ def main() -> int:
     if line_count > 160:
         errors.append(f"SKILL.md is too long ({line_count} lines; keep <= 160 for lightweight loading)")
 
-    referenced_docs = sorted(set(re.findall(r"references/[a-zA-Z0-9_.-]+\.md", skill_text)))
+    ref_pattern = r"references/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_.-]+\.md"
+    referenced_docs = sorted(set(re.findall(ref_pattern, skill_text)))
     if not referenced_docs:
         errors.append("SKILL.md does not reference any files under references/")
 
@@ -78,16 +79,16 @@ def main() -> int:
             errors.append(f"Referenced doc looks unexpectedly short: {rel_path}")
 
     if REFERENCES_DIR.exists():
-        actual_refs = {f"references/{p.name}" for p in REFERENCES_DIR.glob("*.md")}
+        actual_refs = {p.relative_to(ROOT).as_posix() for p in REFERENCES_DIR.rglob("*.md")}
         unreferenced = sorted(actual_refs - set(referenced_docs))
         if unreferenced:
             errors.append(f"Unreferenced files in references/: {', '.join(unreferenced)}")
 
-        for doc_path in sorted(REFERENCES_DIR.glob("*.md")):
+        for doc_path in sorted(REFERENCES_DIR.rglob("*.md")):
             doc_text = doc_path.read_text(encoding="utf-8")
-            for cross_ref in set(re.findall(r"references/[a-zA-Z0-9_.-]+\.md", doc_text)):
+            for cross_ref in set(re.findall(ref_pattern, doc_text)):
                 if not (ROOT / cross_ref).exists():
-                    errors.append(f"Broken cross-reference in {doc_path.name}: {cross_ref}")
+                    errors.append(f"Broken cross-reference in {doc_path.relative_to(ROOT).as_posix()}: {cross_ref}")
 
     referenced_scripts = sorted(set(re.findall(r"scripts/[a-zA-Z0-9_.-]+\.py", skill_text)))
     for rel_script in referenced_scripts:
