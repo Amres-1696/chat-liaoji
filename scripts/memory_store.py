@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local, bounded, consent-gated memory store for the goutoujunshi skill."""
+"""Local, bounded, consent-gated memory store for the chat-wingman skill (adapted from goutoujunshi)."""
 
 from __future__ import annotations
 
@@ -48,16 +48,16 @@ def now_iso() -> str:
 
 
 def memory_dir() -> Path:
-    override = os.environ.get("GOUTOUJUNSHI_MEMORY_DIR")
+    override = os.environ.get("CHAT_WINGMAN_MEMORY_DIR")
     if override:
         return Path(override).expanduser().resolve()
     if sys.platform == "darwin":
-        return Path.home() / "Library" / "Application Support" / "goutoujunshi"
+        return Path.home() / "Library" / "Application Support" / "chat-wingman"
     if os.name == "nt":
         base = Path(os.environ.get("LOCALAPPDATA", str(Path.home())))
-        return base / "goutoujunshi"
+        return base / "chat-wingman"
     base = Path(os.environ.get("XDG_DATA_HOME", str(Path.home() / ".local" / "share")))
-    return base / "goutoujunshi"
+    return base / "chat-wingman"
 
 
 def db_path() -> Path:
@@ -182,6 +182,10 @@ def validate_delta(raw: dict[str, Any]) -> dict[str, Any]:
     occurred_at = validate_text(
         "occurred_at", raw.get("occurred_at", ""), 64, required=False
     )
+    if scope == "user" and subject_id != "user":
+        raise MemoryErrorWithCode(
+            "INVALID_DELTA", "scope 为 user 时，subject_id 必须为 'user'"
+        )
     if scope == "user" and source_type != "user_explicit":
         raise MemoryErrorWithCode(
             "SOURCE_NOT_ELIGIBLE", "用户稳定档案只接受用户明确陈述"
@@ -563,6 +567,16 @@ def command_clear(args: argparse.Namespace) -> None:
     emit({"ok": True, "deleted": True})
 
 
+def bounded_max_chars(raw: str) -> int:
+    try:
+        value = int(raw)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("max-chars 必须是整数") from exc
+    if not 500 <= value <= 8000:
+        raise argparse.ArgumentTypeError("max-chars 必须在 500 到 8000 之间")
+    return value
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -589,7 +603,7 @@ def build_parser() -> argparse.ArgumentParser:
     show.set_defaults(func=command_show)
     context = subparsers.add_parser("context")
     context.add_argument("--subject-id")
-    context.add_argument("--max-chars", type=int, default=4000, choices=range(500, 8001))
+    context.add_argument("--max-chars", type=bounded_max_chars, default=4000, metavar="500..8000")
     context.set_defaults(func=command_context)
 
     forget = subparsers.add_parser("forget-object")

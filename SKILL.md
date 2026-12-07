@@ -31,7 +31,7 @@ description: >-
 3. **问“怎么把天聊热 / 怎么小撩一下 / 总在聊日常怎么办”**
    - 先读 `references/03-next-turns-guidance.md` 和 `references/04-pacing-and-signals.md`。
    - 先判断当前气氛适合往前推还是先稳住（看对方最近 5–10 条的回复长度、主动度、有没有抛话头）。
-   - 给出 **这一句怎么拐 + 接下来 2–3 轮的分支走法**（对方接梗怎么加一点温、对方没接茬怎么自然退回日常）。
+   - 给出 **这一句怎么拐 + 接下来 2–3 轮的分支走法**（对方接梗怎么顺势升温、对方没接茬怎么自然退回日常）。
 
 4. **问“整理最近进度 / 想约见面 / 聊天记录分析”**
    - 先读 `references/05-from-chat-to-meetup.md` 和 `references/06-evidence-and-safety.md`。
