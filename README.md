@@ -5,6 +5,8 @@
 [![Architecture](https://img.shields.io/badge/Architecture-Fast%2FDeep%20Dual--Path-blue)](#核心架构状态快照--快慢双通道)
 
 > **一个坐你旁边的微信聊天副驾：不灌鸡汤、不套“吐槽+反问”公式，用「状态快照 + 快慢双通道」把日常 token 消耗压到最低，只帮你把话说得像本人、挑出细小毛病、带顺接下来两三轮。**
+>
+> *本项目部分设计灵感与记忆模块源自上游开源项目 **「狗头军师」**（[shengjidaguai-china/goutoujunshi](https://github.com/shengjidaguai-china/goutoujunshi)），在其基础上聚焦重构为极轻量的日常微观聊天教练。*
 
 ---
 
@@ -133,5 +135,7 @@ python3 scripts/memory_store.py --help
 ## 开源致谢与边界
 
 - 采用 [MIT License](LICENSE) 开源。
-- 本机记忆脚本 `scripts/memory_store.py` 沿用并致谢 [shengjidaguai-china/goutoujunshi](https://github.com/shengjidaguai-china/goutoujunshi)（MIT License，Copyright © 2026 powerycy，本仓库已将其存储路径与环境变量独立隔离为 `chat-wingman`）；主观评分落差视角、自然接触反馈表、模拟演练与投入失衡止损思路亦受其启发。
+- **上游项目致谢**：本项目有部分核心灵感与模块源自上游开源项目 **「狗头军师」**（[shengjidaguai-china/goutoujunshi](https://github.com/shengjidaguai-china/goutoujunshi)，MIT License，Copyright © 2026 powerycy）：
+  - 本机记忆脚本 `scripts/memory_store.py` 沿用自「狗头军师」（本仓库已将其存储路径与环境变量独立隔离为 `chat-wingman`）；
+  - 首次建档的 MBTI 与 0–100 主观评分落差视角、急着回消息时的紧急例外机制、首次见面自然接触三态反馈表、一轮一轮模拟演练模式、以及单边投入失衡止损思路，均受到「狗头军师」的直接启发。
 - 仅用于日常沟通辅助与自我复盘，不提供打压、冷暴力测试、诱导嫉妒或违背对方意愿的操控手段；对方明确拒绝时立刻停止推进。
