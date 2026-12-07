@@ -1,7 +1,7 @@
 # Chat Wingman
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![SKILL.md](https://img.shields.io/badge/SKILL.md-62%20lines-brightgreen)](./SKILL.md)
+[![SKILL.md](https://img.shields.io/badge/SKILL.md-63%20lines-brightgreen)](./SKILL.md)
 [![Architecture](https://img.shields.io/badge/Architecture-Fast%2FDeep%20Dual--Path-blue)](#核心架构状态快照--快慢双通道)
 
 > **一个坐你旁边的微信聊天副驾：不灌鸡汤、不套“吐槽+反问”公式，用「状态快照 + 快慢双通道」把日常 token 消耗压到最低，只帮你把话说得像本人、挑出细小毛病、带顺接下来两三轮。**
@@ -38,7 +38,7 @@
     复用快照，最多读 1 份快查手册，不写库           按需读 1 份深度文档，更新阶段与记忆
 ```
 
-- **快通道（`references/fast/`）**：日常喊“看一下新消息”或“刚回的有问题吗”，完全不加载 `deep/` 文档，也不频繁写库，极速且省 token。
+- **快通道（`references/fast/`）**：首次对齐 5 个关键问题建好快照后（急着回消息时先救火再补问），日常喊“看一下新消息”或“刚回的有问题吗”，完全不加载 `deep/` 文档，也不重复发问卷，极速且省 token。
 - **深通道（`references/deep/`）**：只在长记录复盘、准备约见面、模拟过招或评估失衡止损时触发，避免平时白白浪费上下文。
 - **逐句挑刺实操预览**：
   ```text
@@ -68,7 +68,7 @@ Chat Wingman 的核心是**模仿你的真实说话风格 + 做逐句微观纠�
 
 ```text
 chat-wingman/
-├── SKILL.md                             # 62 行总控：状态快照 + 快慢双通道分流 + 6 条硬规矩
+├── SKILL.md                             # 63 行总控：状态快照 + 快慢双通道分流 + 6 条硬规矩
 ├── references/
 │   ├── fast/                            # 快通道（日常高频，极省 token）
 │   │   ├── voice-and-review.md          # 语感对齐、AI/公式味黑名单、10 组改写 + 逐句挑刺清单
