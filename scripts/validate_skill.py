@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency validator for the chat-wingman Agent Skill repository."""
+"""Zero-dependency validator for the chat-liaoji Agent Skill repository."""
 
 from __future__ import annotations
 

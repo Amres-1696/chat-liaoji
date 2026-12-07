@@ -1,4 +1,4 @@
-# Chat Wingman
+# Chat Liaoji · 聊天僚机
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![SKILL.md](https://img.shields.io/badge/SKILL.md-63%20lines-brightgreen)](./SKILL.md)
@@ -10,11 +10,11 @@
 
 ---
 
-## 一眼看懂区别：普通 AI vs Chat Wingman
+## 一眼看懂区别：普通 AI vs Chat Liaoji
 
 市面上大多数 AI 写聊天回复，哪怕改成了短句，骨子里还是套着**“1 句情绪共鸣 + 1 句机械反问”**的公式。一发出去对方就能感觉到你在“完成回复任务”。
 
-| 对方发来的消息 | 常见 AI 套公式写法 | Chat Wingman 风格（像真人、不硬问） |
+| 对方发来的消息 | 常见 AI 套公式写法 | Chat Liaoji 风格（像真人、不硬问） |
 | :--- | :--- | :--- |
 | 剪了个新发型，感觉有点剪短了[捂脸] | `理发师是不是又没听懂修一点点`<br>`让我看看翻车到啥程度` *(踩痛点+硬要照片)* | `理发师是不是又没听懂修一点点`<br>*(1 句戳中笑点就停，不画蛇添足)* |
 | 刚看完那部新电影，一般般，没网上吹得那么神 | `现在的电影营销确实太重了，你觉得哪里不好看呀？` *(讲大道理+查户口)* | `好家伙帮我避雷了`<br>`本来还打算周末去看呢` *(零问号，带出自己计划自然留话口)* |
@@ -25,7 +25,7 @@
 
 ## 核心架构：状态快照 + 快慢双通道
 
-为了兼顾**架构完整**与**日常省 token**，`Chat Wingman` 把所有能力收敛进 5 份高内聚参考文件，并按调用频次物理拆成快、深两条通道：
+为了兼顾**架构完整**与**日常省 token**，`Chat Liaoji` 把所有能力收敛进 5 份高内聚参考文件，并按调用频次物理拆成快、深两条通道：
 
 ```text
                 ┌──────────────────────────────────────────┐
@@ -54,7 +54,7 @@
 
 ## 使用前置条件（很关键）
 
-Chat Wingman 的核心是**模仿你的真实说话风格 + 做逐句微观纠偏**，必须看到真实聊天记录才能发挥效果。支持三种方式：
+Chat Liaoji 的核心是**模仿你的真实说话风格 + 做逐句微观纠偏**，必须看到真实聊天记录才能发挥效果。支持三种方式：
 
 1. **接入本机聊天 MCP 服务器（强烈推荐，实时陪跑最顺手）**
    - 在 Antigravity / Claude Code / Codex / Cursor 等客户端配置只读的聊天读取类 MCP（如本机微信 MCP）后，Agent 可直接按需拉取最新消息、统计、表情包和图片，说一句 `看一下新消息` 即可，不用反复复制粘贴。
@@ -83,7 +83,7 @@ Chat Wingman 的核心是**模仿你的真实说话风格 + 做逐句微观纠�
 ## 仓库结构
 
 ```text
-chat-wingman/
+chat-liaoji/
 ├── SKILL.md                             # 63 行总控：状态快照 + 快慢双通道分流 + 6 条硬规矩
 ├── references/
 │   ├── fast/                            # 快通道（日常高频，极省 token）
@@ -108,13 +108,13 @@ chat-wingman/
 
 ```bash
 # Antigravity
-git clone https://github.com/Amres-1696/chat-wingman.git ~/.gemini/config/skills/chat-wingman
+git clone https://github.com/Amres-1696/chat-liaoji.git ~/.gemini/config/skills/chat-liaoji
 
 # Claude Code
-git clone https://github.com/Amres-1696/chat-wingman.git ~/.claude/skills/chat-wingman
+git clone https://github.com/Amres-1696/chat-liaoji.git ~/.claude/skills/chat-liaoji
 
 # Codex
-git clone https://github.com/Amres-1696/chat-wingman.git ~/.codex/skills/chat-wingman
+git clone https://github.com/Amres-1696/chat-liaoji.git ~/.codex/skills/chat-liaoji
 ```
 
 日常直接用自然语言唤起：
@@ -136,6 +136,6 @@ python3 scripts/memory_store.py --help
 
 - 采用 [MIT License](LICENSE) 开源。
 - **上游项目致谢**：本项目有部分核心灵感与模块源自上游开源项目 **「狗头军师」**（[shengjidaguai-china/goutoujunshi](https://github.com/shengjidaguai-china/goutoujunshi)，MIT License，Copyright © 2026 powerycy）：
-  - 本机记忆脚本 `scripts/memory_store.py` 沿用自「狗头军师」（本仓库已将其存储路径与环境变量独立隔离为 `chat-wingman`）；
+  - 本机记忆脚本 `scripts/memory_store.py` 沿用自「狗头军师」（本仓库已将其存储路径与环境变量独立隔离为 `chat-liaoji`）；
   - 首次建档的 MBTI 与 0–100 主观评分落差视角、急着回消息时的紧急例外机制、首次见面自然接触三态反馈表、一轮一轮模拟演练模式、以及单边投入失衡止损思路，均受到「狗头军师」的直接启发。
 - 仅用于日常沟通辅助与自我复盘，不提供打压、冷暴力测试、诱导嫉妒或违背对方意愿的操控手段；对方明确拒绝时立刻停止推进。

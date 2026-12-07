@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local, bounded, consent-gated memory store for the chat-wingman skill (adapted from goutoujunshi)."""
+"""Local, bounded, consent-gated memory store for the chat-liaoji skill (adapted from goutoujunshi)."""
 
 from __future__ import annotations
 
@@ -48,16 +48,16 @@ def now_iso() -> str:
 
 
 def memory_dir() -> Path:
-    override = os.environ.get("CHAT_WINGMAN_MEMORY_DIR")
+    override = os.environ.get("CHAT_LIAOJI_MEMORY_DIR")
     if override:
         return Path(override).expanduser().resolve()
     if sys.platform == "darwin":
-        return Path.home() / "Library" / "Application Support" / "chat-wingman"
+        return Path.home() / "Library" / "Application Support" / "chat-liaoji"
     if os.name == "nt":
         base = Path(os.environ.get("LOCALAPPDATA", str(Path.home())))
-        return base / "chat-wingman"
+        return base / "chat-liaoji"
     base = Path(os.environ.get("XDG_DATA_HOME", str(Path.home() / ".local" / "share")))
-    return base / "chat-wingman"
+    return base / "chat-liaoji"
 
 
 def db_path() -> Path:

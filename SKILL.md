@@ -1,5 +1,5 @@
 ---
-name: chat-wingman
+name: chat-liaoji
 description: >-
   Lightweight dating and everyday chat coach skill built on a unified session
   state snapshot plus Fast/Deep dual-path routing. Keeps daily turns
@@ -8,7 +8,7 @@ description: >-
   and local SQLite memory only on key milestones.
 ---
 
-# Chat Wingman
+# Chat Liaoji（聊天僚机）
 
 面向真实微信/即时通讯聊天的实战副驾，采用**「统一状态快照 + 快慢双通道」**架构：日常高频交互极省 token，关键决策节点再按需展开深度分析。
 
