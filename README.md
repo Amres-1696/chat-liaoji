@@ -1,7 +1,7 @@
 # Chat Wingman
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![SKILL.md](https://img.shields.io/badge/SKILL.md-69%20lines-brightgreen)](./SKILL.md)
+[![SKILL.md](https://img.shields.io/badge/SKILL.md-75%20lines-brightgreen)](./SKILL.md)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-blue)](#安装与使用)
 
 > **一个坐你旁边的微信聊天副驾：不灌鸡汤、不套“吐槽+反问”公式，只帮你把话说得像本人、挑出细小毛病、带顺接下来两三轮。**
@@ -45,7 +45,22 @@
 两者并不冲突，只是切入点不同：
 
 - **百科型情感 Skill**（如 `goutoujunshi`）：像一本完整的**关系顾问百科**，覆盖亲密关系心理学、婚姻家庭、冲突修复与全生命周期决策。
-- **Chat Wingman**：像一位**日常实战副驾**，主指令仅 69 行、上下文极轻，专攻高频聊天里的微观细节修正、去公式化接话、留白节奏与线上转线下破局。
+- **Chat Wingman**：像一位**日常实战副驾**，主指令仅 75 行、上下文极轻，专攻高频聊天里的微观细节修正、去公式化接话、留白节奏与线上转线下破局。
+
+---
+
+## 使用前置条件（很关键）
+
+Chat Wingman 的核心价值是**模仿你的真实说话风格 + 做逐句微观纠偏**，因此它**必须能看到你和对方的真实聊天记录**才能发挥效果。支持三种给上下文的方式：
+
+1. **接入本机聊天 MCP 服务器（强烈推荐，实时陪跑最顺手）**
+   - 如果你在 Antigravity / Claude Code / Codex / Cursor 等客户端配置了只读的聊天读取类 MCP（例如本机微信 MCP 服务器），Agent 可以直接按需拉取最新消息、聊天统计、表情包和图片。
+   - 体验上只需说一句 `看一下新消息` 或 `帮我看看刚才回的有问题吗`，不用来回复制粘贴。
+   - *说明：本仓库只提供纯文本 Skill 规则与本地记忆脚本，**不包含**聊天软件解密或导出工具，MCP 需由用户自行配置并注意本机数据隐私。*
+2. **直接粘贴文字或上传聊天截图（零配置，开箱即用）**
+   - 没配 MCP 也完全能用：首次贴 **5–8 条你平时的原话** 让我对齐语感，日常直接把最近 1–2 屏聊天文字复制进来或丢截图即可。
+3. **提供你自己导出的聊天记录文件（适合阶段复盘）**
+   - 做跨月进度梳理、提炼对方偏好/雷区、规划线下见面时，可直接让 Agent 读取你本机已导出的文本或 JSON 记录。
 
 ---
 
@@ -53,7 +68,7 @@
 
 ```text
 chat-wingman/
-├── SKILL.md                                # 69 行轻量路由与六条硬规矩
+├── SKILL.md                                # 75 行轻量路由与六条硬规矩
 ├── references/
 │   ├── 01-human-voice-and-blacklist.md     # 语感对齐规则、AI/公式味黑名单与 10 组改写
 │   ├── 02-message-review-checklist.md      # 8 类常见聊坏瞬间的逐句挑刺清单
